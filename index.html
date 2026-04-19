@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Sistema Completo - Orçamento Móveis Planejados</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e2c3a;
+            --secondary-color: #2c7da0;
+            --accent-color: #61a5c2;
+            --success-color: #2a9d8f;
+            --warning-color: #e9c46a;
+            --danger-color: #e76f51;
+            --background: #eef2f5;
+            --card-bg: #ffffff;
+            --text-color: #2d3e50;
+            --border-radius: 20px;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #e8edf2 0%, #dce3ea 100%);
+            color: var(--text-color);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Grid Responsivo */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: fit-content;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            background: linear-gradient(120deg, var(--primary-color), #2c3e4e);
+            padding: 20px 24px;
+            color: white;
+        }
+
+        .card-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 5px;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* Formulários */
+        .form-group {
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #4a627a;
+        }
+
+        input, textarea, select {
+            padding: 12px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(44, 125, 160, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        select {
+            cursor: pointer;
+            background-color: white;
+        }
+
+        /* Seção de Orçamento */
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 12px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .currency-symbol {
+            position: absolute;
+            left: 14px;
+            color: #6c86a0;
+            font-weight: 500;
+        }
+
+        .percent-symbol {
+            position: absolute;
+            right: 14px;
+            color: #6c86a0;
+        }
+
+        input.currency-input {
+            padding-left: 32px;
+        }
+
+        input.percent-input {
+            padding-right: 40px;
+        }
+
+        /* Botões */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary, .btn-print {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, var(--secondary-color), var(--accent-color));
+            color: white;
+            box-shadow: 0 4px 12px rgba(44, 125, 160, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(44, 125, 160, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-print {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-print:hover {
+            background: #21867a;
+            transform: translateY(-2px);
+        }
+
+        /* Opções de Impressão */
+        .print-options {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .print-options h3 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            cursor: pointer;
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        .parcelas-group {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .parcelas-group label {
+            margin-right: 10px;
+        }
+
+        .parcelas-group select {
+            width: auto;
+            min-width: 120px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        /* Resultado */
+        .result-box {
+            background: linear-gradient(145deg, #f8fafc, #ffffff);
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            overflow: hidden;
+        }
+
+        .result-header {
+            background: #f1f5f9;
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .result-content {
+            padding: 20px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #e2edf2;
+        }
+
+        .result-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 2px solid var(--secondary-color);
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .result-total span:last-child {
+            color: var(--success-color);
+            font-size: 1.5rem;
+        }
+
+        /* Modal de Impressão */
+        .print-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .print-content {
+            background: white;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .close-print {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        /* Área de impressão */
+        .print-area {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.5;
+        }
+
+        .print-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #333;
+        }
+
+        .print-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .info-section {
+            margin-bottom: 25px;
+        }
+
+        .info-section h4 {
+            background: #f0f0f0;
+            padding: 8px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .print-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .valor-destaque {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2a9d8f;
+        }
+
+        .tabela-parcelas {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .tabela-parcelas th, .tabela-parcelas td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .tabela-parcelas th {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 12px;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-box.show {
+            animation: slideDown 0.35s ease forwards;
+        }
+
+        small {
+            font-size: 0.7rem;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="grid-2">
+            <!-- Card: Informações da Empresa -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>🏢 Minha Empresa</h2>
+                    <p>Dados para identificação no orçamento</p>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Nome da Empresa / Marceneiro</label>
+                        <input type="text" id="empresa-nome" placeholder="Ex: Móveis Planejados LTDA" value="Móveis Prime Design">
+                    </div>
+                    <div class="form-group">
+                        <label>CNPJ / CPF</label>
+                        <input type="text" id="empresa-cnpj" placeholder="00.000.000/0001-00" value="12.345.678/0001-90">
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone / WhatsApp</label>
+                        <input type="text" id="empresa-telefone" placeholder="(11) 99999-9999" value="(11) 98765-4321">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="empresa-email" placeholder="contato@moveis.com.br" value="contato@moveisprime.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Endereço</label>
+                        <input type="text" id="empresa-endereco" placeholder="Rua, número, bairro" value="Av. Paulista, 1000 - São Paulo/SP">
+                    </div>
+                    <div class="form-group">
+                        <label>Observações (garantia, condições)</label>
+                        <textarea id="empresa-obs" placeholder="Garantia de 12 meses contra defeitos de fabricação...">Garantia de 12 meses. Prazo de entrega: 25 dias úteis.</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card: Dados do Cliente -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>👤 Dados do Cliente</h2>
+                    <p>Informações para o orçamento personalizado</p>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Nome Completo *</label>
+                        <input type="text" id="cliente-nome" placeholder="Digite o nome do cliente" value="Ana Carolina Silva">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>CPF / CNPJ</label>
+                            <input type="text" id="cliente-doc" placeholder="000.000.000-00" value="123.456.789-00">
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <input type="text" id="cliente-telefone" placeholder="(11) 99999-9999" value="(11) 98888-7777">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="cliente-email" placeholder="cliente@email.com" value="ana.carolina@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Endereço de Instalação</label>
+                        <input type="text" id="cliente-endereco" placeholder="Rua, número, bairro, cidade" value="Rua das Flores, 250 - Jardim América - São Paulo/SP">
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição do Projeto</label>
+                        <textarea id="cliente-projeto" placeholder="Ex: Cozinha planejada 3m linear...">Cozinha planejada completa com 4,5m lineares, incluindo armários superiores e inferiores, gaveteiros e nicho para eletrodomésticos.</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card: Orçamento / Cálculo -->
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+                <h2>📐 Cálculo do Orçamento</h2>
+                <p>Materiais, mão de obra e markup</p>
+            </div>
+            <div class="card-body">
+                <div class="section-title">
+                    <span>💰</span> Custos de Material (R$)
+                </div>
+                <div class="form-row" style="margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label>MDF / Chapas</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">R$</span>
+                            <input type="number" id="mdf" class="currency-input" step="0.01" min="0" value="1850.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Ferragens</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">R$</span>
+                            <input type="number" id="ferragens" class="currency-input" step="0.01" min="0" value="620.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Acabamentos</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">R$</span>
+                            <input type="number" id="acabamentos" class="currency-input" step="0.01" min="0" value="280.00">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <span>📊</span> Taxas & Lucro
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mão de Obra (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="taxa-mao-obra" class="percent-input" step="0.5" min="0" value="95">
+                            <span class="percent-symbol">%</span>
+                        </div>
+                        <small>Sobre o total de materiais</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Markup / Lucro (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="markup" class="percent-input" step="0.5" min="0" value="35">
+                            <span class="percent-symbol">%</span>
+                        </div>
+                        <small>Sobre o custo total (material + mão de obra)</small>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="calcularOrcamento()">
+                        <span>⚡</span> Calcular Orçamento
+                    </button>
+                    <button class="btn-print" onclick="abrirModalImpressao()">
+                        <span>🖨️</span> Imprimir Orçamento
+                    </button>
+                    <button class="btn-secondary" onclick="limparFormularios()">
+                        <span>🔄</span> Limpar Tudo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card: Resultado do Orçamento -->
+        <div class="card">
+            <div class="card-header">
+                <h2>📋 Resultado do Orçamento</h2>
+                <p>Valores calculados automaticamente</p>
+            </div>
+            <div class="card-body">
+                <div class="result-box" id="resultado" style="display: block;">
+                    <div class="result-header">
+                        🧾 RESUMO FINANCEIRO
+                    </div>
+                    <div class="result-content">
+                        <div class="result-item">
+                            <span>💰 Total de Materiais:</span>
+                            <span id="res-material">R$ 0,00</span>
+                        </div>
+                        <div class="result-item">
+                            <span>🛠️ Mão de Obra:</span>
+                            <span id="res-mao-obra">R$ 0,00</span>
+                        </div>
+                        <div class="result-item">
+                            <span>📋 Subtotal (Custo Base):</span>
+                            <span id="res-subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="result-item">
+                            <span>📈 Valor do Markup/Lucro:</span>
+                            <span id="res-markup">R$ 0,00</span>
+                        </div>
+                        <div class="result-total">
+                            <span>💎 VALOR FINAL DE VENDA</span>
+                            <span id="res-final">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Impressão com Opções -->
+    <div id="printModal" class="print-modal">
+        <div class="print-content">
+            <span class="close-print" onclick="fecharModal()">&times;</span>
+            
+            <!-- Opções de impressão -->
+            <div class="print-options">
+                <h3>⚙️ Opções de Impressão</h3>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" name="tipoImpressao" id="optDetalhado" value="detalhado" checked>
+                        <label for="optDetalhado">📊 Mostrar valores detalhados (Materiais, Mão de obra, Lucro)</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="tipoImpressao" id="optResumido" value="resumido">
+                        <label for="optResumido">💰 Mostrar apenas valor total (Ocultar detalhes de custo)</label>
+                    </div>
+                </div>
+                
+                <div class="parcelas-group">
+                    <label>💳 Opções de parcelamento:</label>
+                    <select id="parcelasSelect">
+                        <option value="1">À vista (10% desconto)</option>
+                        <option value="2">2x sem juros</option>
+                        <option value="3">3x sem juros</option>
+                        <option value="4">4x sem juros</option>
+                        <option value="5">5x sem juros</option>
+                        <option value="6">6x sem juros</option>
+                        <option value="7">7x com juros (2,5% a.m)</option>
+                        <option value="8">8x com juros (2,5% a.m)</option>
+                        <option value="9">9x com juros (2,5% a.m)</option>
+                        <option value="10">10x com juros (2,5% a.m)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="printArea" class="print-area" style="margin-top: 20px;"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-primary" onclick="executarImpressao()" style="width: auto; padding: 12px 24px;">🖨️ Gerar e Imprimir</button>
+                <button class="btn-secondary" onclick="fecharModal()" style="width: auto; padding: 12px 24px;">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variáveis globais para armazenar valores atuais
+        let valoresAtuais = {
+            material: 0,
+            maoObra: 0,
+            subtotal: 0,
+            markup: 0,
+            totalFinal: 0
+        };
+
+        function obterValor(id) {
+            let valor = parseFloat(document.getElementById(id).value);
+            return isNaN(valor) ? 0 : Math.max(0, valor);
+        }
+
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 });
+        }
+
+        function calcularOrcamento() {
+            const mdf = obterValor('mdf');
+            const ferragens = obterValor('ferragens');
+            const acabamentos = obterValor('acabamentos');
+            const totalMaterial = mdf + ferragens + acabamentos;
+
+            if (totalMaterial === 0) {
+                alert("⚠️ Por favor, insira pelo menos um valor de material para calcular.");
+                return;
+            }
+
+            const taxaMaoObra = obterValor('taxa-mao-obra') / 100;
+            const taxaMarkup = obterValor('markup') / 100;
+
+            const valorMaoObra = totalMaterial * taxaMaoObra;
+            const subtotalCusto = totalMaterial + valorMaoObra;
+            const valorMarkup = subtotalCusto * taxaMarkup;
+            const valorFinal = subtotalCusto + valorMarkup;
+
+            // Armazenar valores atuais
+            valoresAtuais = {
+                material: totalMaterial,
+                maoObra: valorMaoObra,
+                subtotal: subtotalCusto,
+                markup: valorMarkup,
+                totalFinal: valorFinal
+            };
+
+            document.getElementById('res-material').innerText = formatarMoeda(totalMaterial);
+            document.getElementById('res-mao-obra').innerText = formatarMoeda(valorMaoObra);
+            document.getElementById('res-subtotal').innerText = formatarMoeda(subtotalCusto);
+            document.getElementById('res-markup').innerText = formatarMoeda(valorMarkup);
+            document.getElementById('res-final').innerText = formatarMoeda(valorFinal);
+        }
+
+        function calcularParcelas(valorTotal, parcelas, comJuros = false) {
+            const parcelasArray = [];
+            if (parcelas === 1) {
+                const valorComDesconto = valorTotal * 0.9;
+                parcelasArray.push({ numero: 1, valor: valorComDesconto, desconto: true });
+            } else if (!comJuros) {
+                const valorParcela = valorTotal / parcelas;
+                for (let i = 1; i <= parcelas; i++) {
+                    parcelasArray.push({ numero: i, valor: valorParcela, juros: false });
+                }
+            } else {
+                const taxaJuros = 0.025; // 2.5% ao mês
+                const valorParcela = valorTotal * (taxaJuros * Math.pow(1 + taxaJuros, parcelas)) / (Math.pow(1 + taxaJuros, parcelas) - 1);
+                for (let i = 1; i <= parcelas; i++) {
+                    parcelasArray.push({ numero: i, valor: valorParcela, juros: true });
+                }
+            }
+            return parcelasArray;
+        }
+
+        function getDadosEmpresa() {
+            return {
+                nome: document.getElementById('empresa-nome').value || 'Não informado',
+                cnpj: document.getElementById('empresa-cnpj').value || 'Não informado',
+                telefone: document.getElementById('empresa-telefone').value || 'Não informado',
+                email: document.getElementById('empresa-email').value || 'Não informado',
+                endereco: document.getElementById('empresa-endereco').value || 'Não informado',
+                obs: document.getElementById('empresa-obs').value || ''
+            };
+        }
+
+        function getDadosCliente() {
+            return {
+                nome: document.getElementById('cliente-nome').value || 'Cliente não informado',
+                documento: document.getElementById('cliente-doc').value || 'Não informado',
+                telefone: document.getElementById('cliente-telefone').value || 'Não informado',
+                email: document.getElementById('cliente-email').value || 'Não informado',
+                endereco: document.getElementById('cliente-endereco').value || 'Não informado',
+                projeto: document.getElementById('cliente-projeto').value || 'Não especificado'
+            };
+        }
+
+        function abrirModalImpressao() {
+            calcularOrcamento();
+            document.getElementById('printModal').style.display = 'flex';
+            // Pré-visualizar com opções padrão
+            gerarPreviewImpressao();
+        }
+
+        function gerarPreviewImpressao() {
+            const tipoImpressao = document.querySelector('input[name="tipoImpressao"]:checked').value;
+            const parcelasSelecionadas = document.getElementById('parcelasSelect').value;
+            let parcelas = parseInt(parcelasSelecionadas);
+            let comJuros = parcelas > 6;
+            
+            const parcelasArray = calcularParcelas(valoresAtuais.totalFinal, parcelas, comJuros);
+            
+            const empresa = getDadosEmpresa();
+            const cliente = getDadosCliente();
+            const dataAtual = new Date().toLocaleDateString('pt-BR');
+            
+            let composicaoHtml = '';
+            
+            if (tipoImpressao === 'detalhado') {
+                composicaoHtml = `
+                    <div class="info-section">
+                        <h4>💰 COMPOSIÇÃO DO ORÇAMENTO</h4>
+                        <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                            <span><strong>Total de Materiais:</strong></span>
+                            <span>${formatarMoeda(valoresAtuais.material)}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                            <span><strong>Mão de Obra:</strong></span>
+                            <span>${formatarMoeda(valoresAtuais.maoObra)}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                            <span><strong>Markup / Lucro:</strong></span>
+                            <span>${formatarMoeda(valoresAtuais.markup)}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd;">
+                            <span><strong>Subtotal:</strong></span>
+                            <span>${formatarMoeda(valoresAtuais.subtotal)}</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                composicaoHtml = `
+                    <div class="info-section">
+                        <h4>💰 VALOR DO PROJETO</h4>
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="font-size: 14px; color: #666; margin-bottom: 10px;">Valor total do investimento</div>
+                            <div class="valor-destaque">${formatarMoeda(valoresAtuais.totalFinal)}</div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            let tabelaParcelasHtml = `
+                <div class="info-section">
+                    <h4>💳 OPÇÕES DE PAGAMENTO</h4>
+                    <table class="tabela-parcelas">
+                        <thead>
+                            <tr><th>Parcela</th><th>Valor</th><th>Condição</th></tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            parcelasArray.forEach((p, index) => {
+                let condicao = '';
+                if (p.desconto) {
+                    condicao = '10% desconto à vista';
+                } else if (p.juros) {
+                    condicao = 'com juros de 2,5% a.m';
+                } else {
+                    condicao = 'sem juros';
+                }
+                tabelaParcelasHtml += `
+                    <tr>
+                        <td>${p.numero}x</td>
+                        <td>${formatarMoeda(p.valor)}</td>
+                        <td>${condicao}</td>
+                    </tr>
+                `;
+            });
+            
+            tabelaParcelasHtml += `</tbody></table></div>`;
+            
+            const html = `
+                <div class="print-area">
+                    <div class="print-header">
+                        <div class="print-title">${empresa.nome}</div>
+                        <div>${empresa.endereco}</div>
+                        <div>CNPJ/CPF: ${empresa.cnpj} | Tel: ${empresa.telefone}</div>
+                        <div>Email: ${empresa.email}</div>
+                        <div style="margin-top: 10px; font-size: 14px;">${empresa.obs}</div>
+                    </div>
+
+                    <div class="info-section">
+                        <h4>📌 ORÇAMENTO Nº ${Math.floor(Math.random() * 10000)}/${new Date().getFullYear()}</h4>
+                        <div><strong>Data de emissão:</strong> ${dataAtual}</div>
+                        <div><strong>Validade:</strong> 15 dias</div>
+                    </div>
+
+                    <div class="info-section">
+                        <h4>👤 DADOS DO CLIENTE</h4>
+                        <div class="info-grid">
+                            <div><strong>Nome:</strong> ${cliente.nome}</div>
+                            <div><strong>CPF/CNPJ:</strong> ${cliente.documento}</div>
+                            <div><strong>Telefone:</strong> ${cliente.telefone}</div>
+                            <div><strong>Email:</strong> ${cliente.email}</div>
+                            <div><strong>Endereço de instalação:</strong> ${cliente.endereco}</div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h4>📐 DESCRIÇÃO DO PROJETO</h4>
+                        <div>${cliente.projeto}</div>
+                    </div>
+
+                    ${composicaoHtml}
+                    ${tabelaParcelasHtml}
+
+                    <div class="print-footer">
+                        <p>Este orçamento é uma proposta válida para os itens descritos acima.</p>
+                        <p>Para aceitação, favor entrar em contato dentro do prazo de validade.</p>
+                        <p>_________________________________________</p>
+                        <p>Assinatura do Cliente</p>
+                        <br>
+                        <p>${empresa.nome} - Agradecemos a preferência!</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('printArea').innerHTML = html;
+        }
+        
+        // Adicionar event listeners para as opções
+        document.querySelectorAll('input[name="tipoImpressao"]').forEach(radio => {
+            radio.addEventListener('change', () => gerarPreviewImpressao());
+        });
+        
+        document.getElementById('parcelasSelect').addEventListener('change', () => gerarPreviewImpressao());
+
+        function executarImpressao() {
+            const printContents = document.getElementById('printArea').innerHTML;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Orçamento - Móveis Planejados</title>
+                    <style>
+                        body {
+                            font-family: 'Segoe UI', Arial, sans-serif;
+                            margin: 20px;
+                            padding: 20px;
+                        }
+                        .print-area {
+                            max-width: 800px;
+                            margin: 0 auto;
+                        }
+                        .print-header {
+                            text-align: center;
+                            margin-bottom: 30px;
+                            padding-bottom: 20px;
+                            border-bottom: 2px solid #333;
+                        }
+                        .print-title {
+                            font-size: 24px;
+                            font-weight: bold;
+                            margin-bottom: 10px;
+                        }
+                        .info-section {
+                            margin-bottom: 25px;
+                        }
+                        .info-section h4 {
+                            background: #f0f0f0;
+                            padding: 8px;
+                            margin-bottom: 12px;
+                            border-left: 4px solid #2c7da0;
+                        }
+                        .info-grid {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 10px;
+                        }
+                        .result-item {
+                            display: flex;
+                            justify-content: space-between;
+                            padding: 8px 0;
+                        }
+                        .print-footer {
+                            text-align: center;
+                            margin-top: 30px;
+                            padding-top: 20px;
+                            border-top: 1px solid #ddd;
+                            font-size: 12px;
+                        }
+                        .valor-destaque {
+                            font-size: 28px;
+                            font-weight: bold;
+                            color: #2a9d8f;
+                        }
+                        .tabela-parcelas {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 15px;
+                        }
+                        .tabela-parcelas th, .tabela-parcelas td {
+                            border: 1px solid #ddd;
+                            padding: 10px;
+                            text-align: center;
+                        }
+                        .tabela-parcelas th {
+                            background: #f0f0f0;
+                            font-weight: bold;
+                        }
+                        @media print {
+                            body {
+                                margin: 0;
+                                padding: 0;
+                            }
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${printContents}
+                    <script>
+                        window.onload = function() {
+                            window.print();
+                            setTimeout(function() { window.close(); }, 1000);
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            fecharModal();
+        }
+
+        function fecharModal() {
+            document.getElementById('printModal').style.display = 'none';
+        }
+
+        function limparFormularios() {
+            if(confirm('Deseja limpar todos os dados? Isso apagará informações da empresa, cliente e orçamento.')) {
+                document.getElementById('empresa-nome').value = '';
+                document.getElementById('empresa-cnpj').value = '';
+                document.getElementById('empresa-telefone').value = '';
+                document.getElementById('empresa-email').value = '';
+                document.getElementById('empresa-endereco').value = '';
+                document.getElementById('empresa-obs').value = '';
+                
+                document.getElementById('cliente-nome').value = '';
+                document.getElementById('cliente-doc').value = '';
+                document.getElementById('cliente-telefone').value = '';
+                document.getElementById('cliente-email').value = '';
+                document.getElementById('cliente-endereco').value = '';
+                document.getElementById('cliente-projeto').value = '';
+                
+                document.getElementById('mdf').value = '0';
+                document.getElementById('ferragens').value = '0';
+                document.getElementById('acabamentos').value = '0';
+                document.getElementById('taxa-mao-obra').value = '100';
+                document.getElementById('markup').value = '30';
+                
+                calcularOrcamento();
+            }
+        }
+
+        // Inicialização
+        window.onload = function() {
+            calcularOrcamento();
+            window.onclick = function(event) {
+                const modal = document.getElementById('printModal');
+                if (event.target === modal) {
+                    fecharModal();
+                }
+            };
+        };
+    </script>
+</body>
+</html>
